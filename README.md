@@ -2,7 +2,7 @@
 
 ![HTML5](https://img.shields.io/badge/HTML5-5.2-orange?logo=html5)
 ![CSS](https://img.shields.io/badge/StyleSheet-CSS-663399?logo=css&logoColor=dcbbfd)
-![Flexbox](https://img.shields.io/badge/Flexbox-Level%201-7741ff)
+![Flexbox](https://img.shields.io/badge/Flexbox-Level%201-rebeccapurple?logo=css&logoColor=dcbbfd)
 
 Dieses Repository enthält Unterrichtsmaterialien, Codebeispiele und Übungen zum **CSS Flexible Box Layout (Flexbox)**.
 
