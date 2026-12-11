@@ -1,3 +1,105 @@
+:root {
+  color-scheme: light;
+
+  /* ========================================================================
+     Corporate Identity
+     ======================================================================== */
+
+  --ci-color-primary: rgb(250, 135, 4);
+  --ci-color-primary-transparent: rgba(250, 135, 4, 0.568);
+  --ci-color-secondary: #0d58b4;
+
+  --ci-background: #ffffff;
+  --ci-background-overlay: rgba(198, 198, 198, 0.75);
+  --ci-background-header: #f7f0e5;
+  --ci-background-header-dark: #262a2e;
+
+  --ci-text-dark: #333333;
+  --ci-text-light: #fefefe;
+
+  --ci-border-color: #cccccc;
+
+  --ci-navigation-background: #21292f;
+  --ci-navigation-text: #cfcccc;
+  --ci-navigation-hover: #fefefe;
+
+  --ci-success: #2e7d32;
+  --ci-warning: #9a5700;
+  --ci-danger: #c62828;
+  --ci-info: var(--ci-color-secondary);
+
+  /* ========================================================================
+     Typografie
+     ======================================================================== */
+
+  --ci-font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  --ci-font-family-code: Consolas, "Courier New", monospace;
+  --ci-font-size: 1rem;
+  --ci-line-height: 1.5;
+
+  /* ========================================================================
+     Layout und Abstände
+     ======================================================================== */
+
+  --ci-content-width: 75rem;
+
+  --ci-space-xs: 0.25rem;
+  --ci-space-sm: 0.5rem;
+  --ci-space-md: 1rem;
+  --ci-space-lg: 2rem;
+  --ci-space-xl: 3rem;
+
+  /* ========================================================================
+     Rahmen, Schatten und Animationen
+     ======================================================================== */
+
+  --ci-radius-sm: 0.25rem;
+  --ci-radius-md: 0.5rem;
+  --ci-radius-lg: 0.75rem;
+
+  --ci-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.08);
+  --ci-shadow-md: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+
+  --ci-transition-fast: 0.2s ease;
+  --ci-transition-normal: 0.3s ease;
+
+  /* ========================================================================
+     Semantische Design-Tokens
+     ======================================================================== */
+
+  --color-page-background: #fefefe;
+  --color-surface: var(--ci-background);
+  --color-surface-muted: var(--ci-background-header);
+
+  --color-text: var(--ci-text-dark);
+  --color-text-muted: #626262;
+  --color-text-inverse: var(--ci-text-light);
+
+  --color-border: var(--ci-border-color);
+  --color-accent: var(--ci-color-primary);
+  --color-link: var(--ci-color-secondary);
+  --color-link-hover: #083e80;
+  --color-focus: var(--ci-color-secondary);
+
+  --color-button-background: var(--ci-color-primary);
+  --color-button-text: var(--ci-text-dark);
+  --color-button-hover-background: var(--ci-color-secondary);
+  --color-button-hover-text: var(--ci-text-light);
+
+  --color-code-background: #eeeeee;
+  --color-code-text: var(--ci-text-dark);
+}
+
+/* ========================================================================== 
+   Grundlayout
+   ========================================================================== */
+
 html {
   box-sizing: border-box;
 }
@@ -5,17 +107,38 @@ html {
 *,
 *::before,
 *::after {
+  margin: 0;
+  padding: 0;
   box-sizing: inherit;
 }
 
 body {
-  font: 1rem/1.5 sans-serif;
-  margin: 2rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-page-background);
+  font-family: var(--ci-font-family);
+  font-size: var(--ci-font-size);
+  line-height: var(--ci-line-height);
 }
 
 h1 {
   font-size: 1.5rem;
   margin-bottom: 1em;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+p,
+ul,
+ol {
+  max-width: 75ch;
 }
 
 code {
@@ -24,16 +147,23 @@ code {
   font-family: 'Consolas', 'Courier New', Courier, monospace;
   line-height: inherit;
   -webkit-font-smoothing: auto;
-  background: #e9e9e9;
+  background: var(--color-code-background);
+  color: var(--color-code-text);
   padding: 0.25rem;
   border-radius: 0.25rem;
 }
 
 /* Grundformatierung */
+main {
+  margin-bottom: auto;
+}
+
 section {
-  max-width: 30rem;
-  background: hsla(213, 76%, 71%, 0.25);
-  border: 1px solid hsla(213, 76%, 71%, 0.75);
+  border: 1px solid var(--color-border);
+  border-radius: var(--ci-radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--ci-shadow-sm);
+  padding: var(--ci-space-md);
 }
 
 section>article {
@@ -43,134 +173,200 @@ section>article {
   margin: 0.5rem;
 }
 
-ul {
+ul:not(#usefulLinks) {
   list-style-type: none;
   max-width: 35rem;
   background: rgb(234, 232, 232);
   padding: 0.25rem;
   border: 1px solid rgb(212, 212, 212);
   margin: 0;
+  li {
+    text-align: center;
+    padding: 0.5rem;
+    margin: 0.25rem;
+  }
+  
+  li:nth-child(1) {
+    background: rgb(239, 224, 190);
+  }
+  
+  li:nth-child(2) {
+    background: rgb(219, 221, 205);
+  }
+  
+  li:nth-child(3) {
+    background: rgb(202, 220, 216);
+  }
 }
 
-li {
-  text-align: center;
-  padding: 0.5rem;
-  margin: 0.25rem;
-}
-
-li:nth-child(1) {
-  background: rgb(239, 224, 190);
-}
-
-li:nth-child(2) {
-  background: rgb(219, 221, 205);
-}
-
-li:nth-child(3) {
-  background: rgb(202, 220, 216);
-}
 
 form {
-  max-width: 500px;
+  max-width: 32rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--ci-radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--ci-shadow-sm);
 }
 
-form>div {
-  margin-bottom: 1em;
+form > div + div {
+  margin-block-start: var(--ci-space-md);
 }
 
-input,
-textarea,
-button {
-  font: 1.1rem/normal sans-serif;
-  text-align: left;
-  padding: 0.25rem 0.75rem;
-  border: none;
-  margin: 0;
+form label {
+  font-weight: 600;
 }
 
-input,
-textarea {
-  background: #E9E9E9;
+form :is(input, textarea, button) {
+  max-inline-size: 100%;
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--ci-radius-md);
 }
 
-input:focus,
-textarea:focus {
-  outline: none;
+form :is(input, textarea) {
+  border-color: var(--color-text-muted);
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
-button {
-  text-align: center;
-  background-color: black;
-  color: white;
+form textarea {
+  vertical-align: top;
+  resize: vertical;
+}
+
+form button {
+  background-color: var(--color-button-background);
+  color: var(--color-button-text);
+  font-weight: 600;
   cursor: pointer;
 }
 
-button:hover,
-button:focus {
-  background-color: darkorange;
-  color: white;
+form button:hover {
+  background-color: var(--color-button-hover-background);
+  color: var(--color-button-hover-text);
 }
 
-#order {
-  nav {
-    background-color: #0a0;
-    height: 35px;
+form :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.wrapper {
+  width: min(var(--ci-content-width), calc(100% - 2rem));
+  margin-inline: auto;
+  padding-inline: var(--ci-space-md);
+  padding-block: 1.25rem;
+}
+
+/* ========================================================================== 
+   Kopfbereich
+   ========================================================================== */
+
+.site-header {
+  padding-block: 2.5rem;
+  border-top: 0.4rem solid var(--color-accent);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-surface-muted);
+
+  h1 {
+    margin-block: var(--ci-space-sm);
   }
 
-  header {
-    background-color: #a00;
-    height: 200px;
+  p {
+    margin-block: 0;
+    color: var(--color-text-muted);
   }
 
-  main {
-    background-color: #aa0;
-    height: 48vh;
+  code {
+    background-color: var(--color-page-background);
+    border: 1px solid var(--color-border);
   }
+}
 
-  footer {
-    background-color: #00a;
-    height: 200px;
-    color: #fff;
-  }
+/* ========================================================================== 
+   Kursbeschreibung und Projektübersicht
+   ========================================================================== */
 
-  header,
-  nav,
-  main,
-  footer {
-    margin-bottom: 5px;
-    border: 1px solid gray;
-  }
+.course-overview {
+  padding-block: var(--ci-space-lg);
+}
+
+.course-introduction {
+  margin-bottom: var(--ci-space-lg);
+}
+
+.course-introduction h2,
+.course-overview > section > h2 {
+  margin-top: 0;
+}
+
+.project-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 1.25rem;
+  margin-bottom: var(--ci-space-xl);
+}
+
+.project-card {
+  border-top: 0.3rem solid var(--color-accent);
+}
+
+.project-card h2 {
+  margin-block: var(--ci-space-xs) var(--ci-space-sm);
+}
+
+.project-label {
+  margin: 0;
+  color: var(--color-link);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 main#dflex {
-  max-width: 720px;
-  background: #f1f1f1;
-  padding: 0.5rem;
-  border: 1px solid #ccc;
-
-  article:nth-child(1) {
-    background: #d5e5f9;
-  }
-
-  article:nth-child(2) {
-    background: #a8caf3;
-  }
-
-  article:nth-child(3) {
-    background: #7bafed;
-  }
-
-  article {
+  section {
+    max-width: 720px;
+    background: #f1f1f1;
     padding: 0.5rem;
-    border-radius: 0.25rem;
-    margin: 0.5rem;
+    border: 1px solid #ccc;
+  
+    article:nth-child(1) {
+      background: #d5e5f9;
+    }
+  
+    article:nth-child(2) {
+      background: #a8caf3;
+    }
+  
+    article:nth-child(3) {
+      background: #7bafed;
+    }
+  
+    article {
+      padding: 0.5rem;
+      border-radius: 0.25rem;
+      margin: 0.5rem;
+    }
+  }
+}
+
+#order {
+  img {
+    width: 100%;
+    height: auto;
   }
 }
 
 section#align_content {
   width: 40rem;
   min-height: 15rem;
-  border: 1px solid #333;
+  border: 1px solid var(--ci-border-color);
+  border-radius: 0;
+  margin-top: 1.5rem;
 
   &>div {
     background: #7bafed;
@@ -186,11 +382,57 @@ ul#margin {
   padding: 0.25rem;
   border: 1px solid lightgray;
   margin: 0;
-  
+
   li {
     text-align: center;
     background: #a8caf3;
     padding: 0.5rem;
     margin: 0.25rem;
   }
+}
+
+/* ========================================================================== 
+   Fußbereich
+   ========================================================================== */
+
+.site-footer {
+  padding: 1.5rem 1rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--ci-navigation-text);
+  background: var(--ci-navigation-background);
+  text-align: center;
+}
+
+.site-footer a {
+  color: var(--ci-navigation-text);
+}
+
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  color: var(--ci-navigation-hover);
+}
+
+.site-footer p {
+  max-width: none;
+  margin: 0;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ci-space-md);
+  flex-wrap: wrap;
+}
+
+.footer-meta {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-meta span:not(:last-child)::after {
+  margin-left: 1rem;
+  content: "·";
 }

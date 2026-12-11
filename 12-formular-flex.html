@@ -16,29 +16,46 @@
 </head>
 
 <body>
-  <h1>Flexbox - Kontaktformular</h1>
-
-  <form action="" class="kontaktform">
-    <div>
-      <label for="username">Ihr Name:</label>
-      <input type="text" name="username" id="username">
+  <header class="site-header">
+    <div class="wrapper">
+      <h1>Flexbox - Kontaktformular</h1>
     </div>
+  </header>
 
-    <div>
-      <label for="usermail">Ihre Mailadresse:</label>
-      <input type="email" name="usermail" id="usermail">
+  <main class="wrapper">
+    <form action="" class="kontaktform">
+      <div>
+        <label for="username">Ihr Name:</label>
+        <input type="text" name="username" id="username">
+      </div>
+
+      <div>
+        <label for="usermail">Ihre Mailadresse:</label>
+        <input type="email" name="usermail" id="usermail">
+      </div>
+
+      <div>
+        <label for="nachricht">Ihre Nachricht:</label>
+        <textarea name="nachricht" id="nachricht" cols="30" rows="10"></textarea>
+      </div>
+
+      <div>
+        <button type="submit">Abschicken</button>
+      </div>
+
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-meta">
+        <span>
+          &copy; 2026 JAderBass web&#039;n&#039;more </span>
+        <span>Autor: Jörg Aderhold</span>
+        <span>Version 1.0.0</span>
+      </p>
     </div>
-
-    <div>
-      <label for="nachricht">Ihre Nachricht:</label>
-      <textarea name="nachricht" id="nachricht" cols="30" rows="10"></textarea>
-    </div>
-
-    <div>
-      <button type="submit">Abschicken</button>
-    </div>
-
-  </form>
+  </footer>
 </body>
 
 </html>

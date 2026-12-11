@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <title>Flexbox - Ausrichten mit margin-top: auto</title>
 
+  <link rel="stylesheet" href="css/styles.css">
   <style>
     html {
       box-sizing: border-box;
@@ -18,7 +19,7 @@
 
     body {
       font: 1rem/1.5 sans-serif;
-      margin: 2rem;
+      margin: 0;
     }
 
     h1 {
@@ -43,7 +44,8 @@
     }
 
     section {
-      width: 40rem;
+      width: min(40rem, calc(100% - 4rem));
+      margin: 2rem 2rem auto;
       border: 1px solid #ccc;
       border-radius: 0.25rem;
     }
@@ -75,29 +77,44 @@
 </head>
 
 <body>
-  <h1>Flexbox - Ausrichten mit <code>margin-top: auto</code></h1>
+  <header class="site-header">
+    <div class="wrapper">
+      <h1>Flexbox - Ausrichten mit <code>margin-top: auto</code></h1>
+    </div>
+  </header>
 
-  <section>
-    <article>
-      <h2>Artikel mit weniger Text</h2>
-      <p>In diesem Artikel steht nur wenig Text, und trotzdem ist der Link zum Weiterlesen ganz unten.</p>
-      <p>Das Geheimnis ist ein automatischer Außenabstand nach oben für den Absatz ganz unten.</p>
+  <main class="wrapper">
+    <section>
+      <article>
+        <h2>Artikel mit weniger Text</h2>
+        <p>In diesem Artikel steht nur wenig Text, und trotzdem ist der Link zum Weiterlesen ganz unten.</p>
+        <p>Das Geheimnis ist ein automatischer Außenabstand nach oben für den Absatz ganz unten.</p>
 
-      <p class="more"><a href="#">Weiterlesen</a></p>
-    </article>
+        <p class="more"><a href="#">Weiterlesen</a></p>
+      </article>
 
-    <article>
-      <h2>Artikel mit mehr Text</h2>
-      <p>Brmm brmm. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.
-        Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem.</p>
-      <p>Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. Curabitur
-        eget nisl mauris. Donec pharetra tellus sollicitudin lacus volutpat lacinia.</p>
+      <article>
+        <h2>Artikel mit mehr Text</h2>
+        <p>Brmm brmm. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.
+          Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem.</p>
+        <p>Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. Curabitur
+          eget nisl mauris. Donec pharetra tellus sollicitudin lacus volutpat lacinia.</p>
 
-      <p class="more"><a href="#">Weiterlesen</a></p>
-    </article>
-  </section>
+        <p class="more"><a href="#">Weiterlesen</a></p>
+      </article>
+    </section>
+  </main>
 
-
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-meta">
+        <span>
+          &copy; 2026 JAderBass web&#039;n&#039;more </span>
+        <span>Autor: Jörg Aderhold</span>
+        <span>Version 1.0.0</span>
+      </p>
+    </div>
+  </footer>
 </body>
 
 </html>

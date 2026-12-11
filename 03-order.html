@@ -7,18 +7,46 @@
   <title>Flexbox: order</title>
   <link rel="stylesheet" href="css/styles.css">
   <style>
-    
-
     /* Flex it */
+    .angebot {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: var(--ci-space-xl);
+    }
   </style>
   <script src="js/kurs-navigation.js" defer></script>
 </head>
 
 <body id="order">
-  <header>Header</header>
-  <nav>Navigation</nav>
-  <main>Main</main>
-  <footer>Footer</footer>
+  <header class="site-header">
+    <div class="wrapper">
+      <h1>Flexbox <code>order</code></h1>
+      <p>Reihenfolge der Flex-Items ändern</p>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <section class="angebot">
+      <div class="angebot-text">
+        <h2>Unser Tonstudio</h2>
+        <p>Professionelle Aufnahmen in entspannter Atmosphäre.</p>
+      </div>
+
+      <img src="images/studio.webp" alt="" class="angebot-bild">
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-meta">
+        <span>
+          &copy; 2026 JAderBass web&#039;n&#039;more </span>
+        <span>Autor: Jörg Aderhold</span>
+        <span>Version 1.0.0</span>
+      </p>
+    </div>
+  </footer>
 </body>
 
 </html>

@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Markdown Viewer</title>
+  <link rel="stylesheet" href="css/styles.css">
   <style>
     * {
       box-sizing: border-box;
@@ -18,16 +19,6 @@
       height: 100vh;
     }
 
-    header {
-      padding: 10px 16px;
-      border-bottom: 1px solid #ccc;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.2rem;
-    }
-
     main {
       flex: 1;
       display: grid;
@@ -38,6 +29,9 @@
     }
 
     .panel {
+      border: 0;
+      box-shadow: none;
+      padding: 0;
       display: flex;
       flex-direction: column;
       min-height: 0;
@@ -86,8 +80,10 @@
 </head>
 
 <body>
-  <header>
-    <h1>Markdown Viewer (lokal)</h1>
+  <header class="site-header">
+    <div class="wrapper">
+      <h1>Markdown Viewer (lokal)</h1>
+    </div>
   </header>
 
   <main>
@@ -129,6 +125,17 @@
     // Beim Laden einmal automatisch rendern
     window.addEventListener("DOMContentLoaded", renderMarkdown);
   </script>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p class="footer-meta">
+        <span>
+          &copy; 2026 JAderBass web&#039;n&#039;more </span>
+        <span>Autor: Jörg Aderhold</span>
+        <span>Version 1.0.0</span>
+      </p>
+    </div>
+  </footer>
 </body>
 
 </html>
